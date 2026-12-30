@@ -57,10 +57,11 @@ replaceExact(
 );
 
 // 2. Update default config: disable country-less preferred domains (epd:"no"),
-//    enable TLS-only (dkby:"yes"), and set default country-labeled IPv4 list (yx).
+//    enable TLS-only (dkby:"yes"), and leave yx empty so self-hosted cfnew-panel
+//    dynamically pulls the daily-updated preferred IP catalog with country aliases.
 replaceExact(
   'yx:"",yxURL:"",s:"",homepage:"",scu:C("aHR0cHM6Ly91cmwudjEubWsvc3Vi"),ena:"no",epd:"yes",epi:"yes",egi:"yes",ae:"",rm:"",qj:"",dkby:"no"',
-  `yx:${JSON.stringify(DEFAULT_COUNTRY_YX)},yxURL:"",s:"",homepage:"",scu:C("aHR0cHM6Ly91cmwudjEubWsvc3Vi"),ena:"no",epd:"no",epi:"yes",egi:"no",ae:"",rm:"",qj:"",dkby:"yes"`,
+  'yx:"",yxURL:"",s:"",homepage:"",scu:C("aHR0cHM6Ly91cmwudjEubWsvc3Vi"),ena:"no",epd:"no",epi:"yes",egi:"no",ae:"",rm:"",qj:"",dkby:"yes"',
   'default config F',
 );
 
